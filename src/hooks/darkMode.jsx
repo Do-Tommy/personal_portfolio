@@ -16,7 +16,7 @@ function useDarkMode() {
     
     localStorage.setItem("theme", theme);
     
-  }, [theme]);
+  }, [theme, colorTheme]);
   
 
   return [colorTheme, setTheme];

@@ -4,7 +4,7 @@ export const siteMeta = {
   siteUrl,
   title: 'Tommy Do | Network Engineer',
   description:
-    'Builds reliable networks and the software that operates them — bare metal, routing, observability, and automation.',
+    'Tommy Do is a network engineer at OpenColo in San Jose. Explore his data center deployments, network automation, and monitoring projects.',
   ogImagePath: '/metaImage.jpg?v=10',
   ogImageAlt: 'Tommy Do — Network Engineer portfolio',
   locale: 'en_US',
@@ -14,3 +14,4 @@ export const siteMeta = {
 export function absoluteUrl(path) {
   return new URL(path, siteUrl).toString()
 }
+export const resume = '/RESUME_TOMMYDO.pdf?v=20261212'

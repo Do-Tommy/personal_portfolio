@@ -5,12 +5,12 @@ export default function Document() {
   const ogImage = absoluteUrl(siteMeta.ogImagePath)
 
   return (
-    <Html lang="en" className="scroll-smooth dark">
+    <Html lang="en">
       <Head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
-        <meta name="theme-color" content="#0a1210" />
+        <meta name="theme-color" content="#f8f9f2" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={siteMeta.siteName} />
         <meta property="og:locale" content={siteMeta.locale} />
@@ -26,7 +26,7 @@ export default function Document() {
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={siteMeta.ogImageAlt} />
       </Head>
-      <body className="bg-background text-text">
+      <body>
         <Main />
         <NextScript />
       </body>
