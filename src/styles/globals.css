@@ -239,3 +239,41 @@ body:has(dialog[open]) { overflow:hidden }
   .trails g:nth-child(7) { display:none }
   .packet { stroke-width:6 }
 }
+
+/* Expand the desktop frame while keeping long-form copy readable. */
+@media (min-width:1367px) {
+  :root {
+    --frame:min(1760px, 1040px + 18.75vw, 880px + 25vw, 668px + 36.05vw);
+    --scale-step:clamp(0px, calc(.17vw - 2.32px), 2px);
+  }
+  .wrap { width:min(88%, var(--frame), 1400px) }
+  .hero, .bar { width:min(88%, var(--frame)) }
+  .hero { min-height:min(60svh, 950px); position:relative }
+  .art { max-width:clamp(525px, calc(380px + 10.55vw), 760px) }
+  .intro h1 { font-size:clamp(112px, calc(89px + 1.68vw), 150px) }
+  .role { font-size:clamp(37px, calc(29px + .59vw), 48px) }
+  .lead { font-size:calc(18px + var(--scale-step)); max-width:clamp(490px, calc(350px + 10.3vw), 640px) }
+  .bar nav, .button, .bar .small { font-size:calc(15px + var(--scale-step) * .5) }
+  .location { font-size:calc(13px + var(--scale-step)) }
+  .brand { font-size:calc(21px + var(--scale-step)) }
+  .actions .button { height:calc(50px + var(--scale-step) * 4) }
+  .actions .profileLink { width:calc(50px + var(--scale-step) * 4) }
+  .actions { gap:calc(10px + var(--scale-step) * 2) }
+  .blockSection { font-size:calc(16px + var(--scale-step)) }
+  h2 { font-size:calc(56px + var(--scale-step) * 4) }
+  h3 { font-size:calc(23px + var(--scale-step) * 1.5) }
+  article p, .portalFeatures p { font-size:calc(15px + var(--scale-step)) }
+  article .tools, .links, .stack { font-size:calc(14px + var(--scale-step)) }
+  .gridCards { gap:calc(18px + var(--scale-step) * 3) }
+  .more p { max-width:74ch }
+  .more:has(.demo) { grid-template-columns:1fr 1.25fr; align-items:center }
+  .more .demo { grid-column:2; grid-row:1 / span 2 }
+}
+.scrollCue { display:none }
+@media (min-width:1600px) and (min-height:1050px) {
+  .scrollCue { display:grid; place-items:center; position:absolute; bottom:14px; left:calc(50% - 22px); width:44px; height:44px; color:var(--green) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scrollCue svg { animation:hintDown 1.6s ease-in-out 3 }
+}
+@keyframes hintDown { 50% { transform:translateY(5px) } }

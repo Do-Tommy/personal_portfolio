@@ -21,6 +21,7 @@ export default function Landing() {
         </div>
       </div>
       <ServerGarden/>
+      <a className="scrollCue" href="#work" aria-label="Scroll to work"><ArrowDown size={22}/></a>
     </div>
   </section>
 }

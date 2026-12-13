@@ -88,7 +88,7 @@ export default function Work() {
     <h2>What I built at OpenColo</h2>
     <p className="sub">NOC / Network Engineer · 2024 – present</p>
     {work.map(({icon:Icon,title,summary,stack,details,featured,diagram}) =>
-      <details key={title} open={featured}>
+      <details key={title}>
         <summary>
           <Icon className="symbol"/>
           <div><h3>{title}</h3><p>{summary}</p><p className="stack">{stack}</p></div>

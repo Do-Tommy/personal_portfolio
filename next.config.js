@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.CF_PAGES === '1' ? { output: 'export' } : {}),
   reactStrictMode: true,
   transpilePackages: ['@designcodeio/threeui'],
   images: {
+    unoptimized: process.env.CF_PAGES === '1',
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
